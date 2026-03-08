@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Application Security Testing Lab</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>🔒 Web Application Security Testing Laboratory</h1>
+            <p style="font-size: 1.2em; color: #555;">Educational Platform for Learning Web Security</p>
+        </div>
+
+        <div class="warning-banner">
+            ⚠️ EDUCATIONAL PURPOSES ONLY - Contains Intentional Vulnerabilities
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔓</div>
+                <h3>SQL Injection</h3>
+                <p>Learn about database attacks and secure query practices</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Cross-Site Scripting</h3>
+                <p>Understand XSS vulnerabilities and prevention techniques</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Secure Coding</h3>
+                <p>Implement best practices and security controls</p>
+            </div>
+        </div>
+
+        <h2>📚 Project Overview</h2>
+        <p>This application demonstrates common web vulnerabilities and their secure implementations. Each vulnerability includes:</p>
+        <ul style="margin-left: 30px; line-height: 2;">
+            <li>Vulnerable code examples</li>
+            <li>Exploitation techniques using Burp Suite & OWASP ZAP</li>
+            <li>Secure implementations with detailed explanations</li>
+            <li>Before/after comparisons</li>
+        </ul>
+
+        <h2>🔓 Vulnerable Applications</h2>
+        <p>Explore intentionally vulnerable implementations:</p>
+        <div class="section-links">
+            <a href="vulnerable/login.php" class="link-card">
+                <strong>🔑 Vulnerable Login</strong>
+                <p>SQL Injection in Authentication</p>
+            </a>
+            <a href="vulnerable/search.php" class="link-card">
+                <strong>🔍 Vulnerable Search</strong>
+                <p>SQL Injection in Search</p>
+            </a>
+            <a href="vulnerable/comments.php" class="link-card">
+                <strong>💬 Vulnerable Comments</strong>
+                <p>Stored & Reflected XSS</p>
+            </a>
+            <a href="vulnerable/profile.php" class="link-card">
+                <strong>👤 Vulnerable Profile</strong>
+                <p>DOM-based XSS</p>
+            </a>
+        </div>
+
+        <h2>🛡️ Secure Applications</h2>
+        <p>Study properly secured implementations:</p>
+        <div class="section-links">
+            <a href="secure/login.php" class="link-card">
+                <strong>🔐 Secure Login</strong>
+                <p>Prepared Statements & Hashing</p>
+            </a>
+            <a href="secure/search.php" class="link-card">
+                <strong>🔎 Secure Search</strong>
+                <p>Parameterized Queries</p>
+            </a>
+            <a href="secure/comments.php" class="link-card">
+                <strong>💭 Secure Comments</strong>
+                <p>Output Encoding & CSP</p>
+            </a>
+            <a href="secure/profile.php" class="link-card">
+                <strong>👥 Secure Profile</strong>
+                <p>Safe DOM Manipulation</p>
+            </a>
+        </div>
+
+        <h2>📖 Documentation</h2>
+        <div class="section-links">
+            <a href="SECURITY_REPORT.md" class="link-card">
+                <strong>📊 Security Report</strong>
+                <p>Comprehensive Analysis</p>
+            </a>
+            <a href="docs/exploitation-examples.md" class="link-card">
+                <strong>🎯 Exploitation Guide</strong>
+                <p>Step-by-step Attacks</p>
+            </a>
+            <a href="docs/remediation-guide.md" class="link-card">
+                <strong>🔧 Remediation Guide</strong>
+                <p>How to Fix Vulnerabilities</p>
+            </a>
+            <a href="README.md" class="link-card">
+                <strong>📄 README</strong>
+                <p>Setup & Installation</p>
+            </a>
+        </div>
+
+        <h2>🛠️ Getting Started</h2>
+        <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h3>Quick Setup:</h3>
+            <ol style="margin-left: 30px; line-height: 2;">
+                <li>Import database using <code>database/schema.sql</code> and <code>database/seed_data.sql</code></li>
+                <li>Configure database credentials in <code>config/database.php</code></li>
+                <li>Start your web server (XAMPP, WAMP, or <code>php -S localhost:8000</code>)</li>
+                <li>Launch Burp Suite or OWASP ZAP for testing</li>
+                <li>Begin exploring vulnerabilities!</li>
+            </ol>
+        </div>
+
+        <h2>🎯 Testing Tools</h2>
+        <div class="feature-grid">
+            <div class="feature-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <div class="feature-icon">🔍</div>
+                <h3>Burp Suite</h3>
+                <p>Intercept requests, modify parameters, test injections</p>
+            </div>
+            <div class="feature-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <div class="feature-icon">⚡</div>
+                <h3>OWASP ZAP</h3>
+                <p>Automated scanning, active testing, vulnerability detection</p>
+            </div>
+        </div>
+
+        <h2>⚠️ Important Notes</h2>
+        <div style="background: #fff3cd; border: 2px solid #ffc107; padding: 15px; border-radius: 8px; margin: 20px 0;">
+            <ul style="margin-left: 20px;">
+                <li><strong>Never deploy this on a public server</strong></li>
+                <li><strong>Use only in isolated environments</strong></li>
+                <li><strong>For educational purposes only</strong></li>
+                <li><strong>Test credentials are provided in each page</strong></li>
+            </ul>
+        </div>
+
+        <h2>📚 Learning Resources</h2>
+        <ul style="margin-left: 30px; line-height: 2;">
+            <li><a href="https://owasp.org/www-project-top-ten/" target="_blank">OWASP Top 10</a></li>
+            <li><a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank">OWASP Testing Guide</a></li>
+            <li><a href="https://cheatsheetseries.owasp.org/" target="_blank">OWASP Cheat Sheet Series</a></li>
+            <li><a href="https://portswigger.net/web-security" target="_blank">PortSwigger Web Security Academy</a></li>
+        </ul>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #ecf0f1;">
+            <p style="color: #7f8c8d;">
+                Created for security education and testing practice | Version 1.0.0 | 2026
+            </p>
+            <p style="color: #7f8c8d; margin-top: 10px;">
+                <a href="https://github.com" style="color: #3498db; text-decoration: none;">View on GitHub</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

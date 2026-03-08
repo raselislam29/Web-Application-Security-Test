@@ -1,0 +1,83 @@
+name: Security Testing CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.1'
+        extensions: mysqli, pdo, pdo_mysql
+    
+    - name: Setup MySQL
+      run: |
+        sudo systemctl start mysql.service
+        mysql -e 'CREATE DATABASE security_test_db;' -uroot -proot
+        mysql -uroot -proot security_test_db < database/schema.sql
+        mysql -uroot -proot security_test_db < database/seed_data.sql
+    
+    - name: Configure Database Connection
+      run: |
+        sed -i "s/define('DB_PASS', '');/define('DB_PASS', 'root');/" config/database.php
+    
+    - name: PHP Syntax Check
+      run: |
+        find . -name "*.php" -exec php -l {} \;
+    
+    - name: Security Headers Check
+      run: |
+        echo "Checking for security best practices..."
+        grep -r "htmlspecialchars" secure/ || echo "Warning: Check output encoding"
+        grep -r "prepare" secure/ || echo "Warning: Check prepared statements"
+    
+    - name: Verify Vulnerable Code Exists
+      run: |
+        test -f vulnerable/login.php
+        test -f vulnerable/search.php
+        test -f vulnerable/comments.php
+        test -f vulnerable/profile.php
+    
+    - name: Verify Secure Code Exists
+      run: |
+        test -f secure/login.php
+        test -f secure/search.php
+        test -f secure/comments.php
+        test -f secure/profile.php
+    
+    - name: Documentation Check
+      run: |
+        test -f README.md
+        test -f SECURITY_REPORT.md
+        test -f docs/exploitation-examples.md
+        test -f docs/remediation-guide.md
+
+  lint:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.1'
+    
+    - name: Install PHP CodeSniffer
+      run: |
+        composer global require "squizlabs/php_codesniffer=*"
+        echo "$HOME/.composer/vendor/bin" >> $GITHUB_PATH
+    
+    - name: Run PHP CodeSniffer (Informational)
+      run: phpcs --standard=PSR12 secure/ || true
+      continue-on-error: true

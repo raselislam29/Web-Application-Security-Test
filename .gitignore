@@ -1,0 +1,26 @@
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# Database credentials (if using external config)
+config/db_credentials.php
+
+# Burp Suite / OWASP ZAP files
+*.burp
+*.zap
+
+# PHP
+vendor/
+composer.lock

@@ -1,0 +1,29 @@
+{
+  "name": "web-application-security-test",
+  "version": "1.0.0",
+  "description": "Educational platform demonstrating web vulnerabilities (SQL Injection, XSS) and secure coding practices",
+  "keywords": [
+    "security",
+    "penetration-testing",
+    "sql-injection",
+    "xss",
+    "owasp",
+    "burp-suite",
+    "web-security",
+    "educational",
+    "php",
+    "mysql",
+    "vulnerable-app"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/Web-Application-Security-Test.git"
+  },
+  "author": "Security Research Team",
+  "license": "MIT",
+  "private": false,
+  "scripts": {
+    "start": "php -S localhost:8000",
+    "serve": "php -S localhost:8000"
+  }
+}
